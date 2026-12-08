@@ -1,9 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { useMemo, useState, useEffect } from "react";
 
-const initial = { fullName: "", email: "", phone: "", message: "" };
+const initial = {
+  fullName: "",
+  email: "",
+  phone: "",
+  message: "",
+  website: "",
+};
 
 const MESSAGE_MIN = 15;
 const MESSAGE_MAX = 2000;
@@ -17,6 +22,17 @@ const phoneOk = (v) => {
   return digits.length >= 10 && digits.length <= 15;
 };
 
+const nameOk = (value) => {
+  const name = value.trim();
+
+  return (
+    name.length >= 2 &&
+    name.length <= 80 &&
+    /\p{L}/u.test(name) &&
+    !/^[0-9]+$/.test(name)
+  );
+};
+
 function fieldErrors(data) {
   const name = data.fullName.trim();
   const email = data.email.trim();
@@ -24,7 +40,11 @@ function fieldErrors(data) {
   const msg = data.message.trim();
 
   return {
-    fullName: !name ? "Please enter your name." : "",
+    fullName: !name
+      ? "Please enter your name."
+      : !nameOk(name)
+        ? "Please enter a valid name."
+        : "",
     email: !email
       ? "Please enter your email."
       : !emailOk(email)
@@ -49,6 +69,16 @@ export default function ContactForm() {
   const [success, setSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [sending, setSending] = useState(false);
+
+  useEffect(() => {
+    if (!success) return;
+
+    const timer = setTimeout(() => {
+      setSuccess(false);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [success]);
 
   const errors = useMemo(() => fieldErrors(formData), [formData]);
   const isValid =
@@ -77,6 +107,7 @@ export default function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError("");
+
     if (!isValid) {
       setTouched({
         fullName: true,
@@ -88,33 +119,66 @@ export default function ContactForm() {
     }
 
     setSending(true);
+
     try {
-      const payload = {
-        firstName: formData.fullName.trim(),
-        lastName: "",
-        email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        message: formData.message.trim(),
-      };
-      await emailjs.send(
-        "service_n6edujk",
-        "template_cdvll1k",
-        payload,
-        "c4MSVbZuBc6653KeV",
-      );
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          firstName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          message: formData.message.trim(),
+          website: formData.website,
+        }),
+      });
+
+      let result;
+
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(
+          "Unable to send your message right now. Please try again later.",
+        );
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error ||
+            "Unable to send your message right now. Please try again later.",
+        );
+      }
+
       setFormData(initial);
       setTouched({});
       setSuccess(true);
     } catch (err) {
-      console.error("Email failed:", err);
-      setSubmitError("Couldn't send. Check your connection and try again.");
+      console.error("Contact form error:", err);
+
+      setSubmitError(
+        "Unable to send your message right now. Please try again later.",
+      );
     } finally {
       setSending(false);
     }
   };
-
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      <div className="absolute -left-2499.75" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData.website || ""}
+          onChange={handleChange}
+        />
+      </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label
@@ -240,7 +304,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={!isValid || sending}
-        className="brand-btn-primary h-14 w-full justify-center text-lg disabled:cursor-not-allowed disabled:opacity-50"
+        className="brand-btn-primary flex h-12 w-full items-center justify-center text-base sm:h-14 sm:text-lg disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span>{sending ? "Sending…" : "Send Message"}</span>
         {!sending ? (
