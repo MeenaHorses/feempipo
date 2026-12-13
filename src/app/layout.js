@@ -1,19 +1,23 @@
 import "./globals.css";
-import { Montserrat, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { ORGANIZATION_LOGO_URL, SITE_URL } from "../lib/seo";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
+// Self-hosted (latin, variable weight) so builds don't depend on fetching
+// Google Fonts, which intermittently fails on Vercel build machines.
+const montserrat = localFont({
+  src: "../fonts/Montserrat-latin-variable.woff2",
+  weight: "400 900",
+  style: "normal",
   display: "swap",
   variable: "--font-montserrat",
-  weight: ["400", "600", "700", "800", "900"],
 });
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
+const sourceSans = localFont({
+  src: "../fonts/SourceSans3-latin-variable.woff2",
+  weight: "400 700",
+  style: "normal",
   display: "swap",
   variable: "--font-source-sans",
-  weight: ["400", "600", "700"],
 });
 
 const organizationJsonLd = {
