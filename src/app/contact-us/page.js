@@ -70,7 +70,7 @@ export default function ContactUsPage() {
                           Email
                         </p>
                         <p className="text-xl break-all font-bold text-white">
-                          Feempipo@gmail.com
+                          connect@feempipo.com
                         </p>
                       </div>
                     </div>

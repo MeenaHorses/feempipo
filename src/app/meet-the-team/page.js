@@ -171,7 +171,7 @@ export default function MeetTheTeamPage() {
               wizards to join our growing studio.
             </p>
             <a
-              href="mailto:Feempipo@gmail.com"
+              href="mailto:connect@feempipo.com"
               className="rounded-xl bg-brand-bg px-8 py-4 font-semibold tracking-tight text-brand-gold transition-transform hover:scale-105 active:scale-95"
             >
               Contact Us

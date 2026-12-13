@@ -176,7 +176,7 @@ export default function AboutUsPage() {
             </p>
           </div>
           <a
-            href="mailto:Feempipo@gmail.com"
+            href="mailto:connect@feempipo.com"
             className="shrink-0 rounded-xl bg-brand-bg px-8 py-4 font-semibold tracking-tight text-brand-gold transition-transform hover:scale-105 active:scale-95"
           >
             Contact Us

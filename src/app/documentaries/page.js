@@ -6,7 +6,7 @@ import RevealOnScroll from "../components/RevealOnScroll";
 import { documentaries, getYouTubeThumb } from "../../data/media";
 
 const DOCUMENTARY_COLLAB_MAILTO =
-  "mailto:Feempipo@gmail.com" +
+  "mailto:connect@feempipo.com" +
   `?subject=${encodeURIComponent("Documentary Collaboration Inquiry")}` +
   `&body=${encodeURIComponent("Hi Feempipo team,\nI'd like to discuss a potential story/project…")}`;
 

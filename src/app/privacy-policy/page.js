@@ -174,10 +174,10 @@ export default function PrivacyPolicyPage() {
                 You have the right to access, correct, or request deletion of your personal
                 information. For any privacy-related inquiries, contact us at:{" "}
                 <a
-                  href="mailto:Feempipo@gmail.com"
+                  href="mailto:connect@feempipo.com"
                   className="font-bold text-brand-gold underline-offset-2 hover:underline"
                 >
-                  Feempipo@gmail.com
+                  connect@feempipo.com
                 </a>
                 .
               </p>

@@ -159,7 +159,8 @@ export default function ContactForm() {
       console.error("Contact form error:", err);
 
       setSubmitError(
-        "Unable to send your message right now. Please try again later.",
+        err?.message ||
+          "Unable to send your message right now. Please try again later.",
       );
     } finally {
       setSending(false);
