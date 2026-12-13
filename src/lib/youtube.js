@@ -128,6 +128,7 @@ async function fetchRecentVideosPageByUploadsPlaylist(
         `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
       duration: isoDurationToClock(content.duration || "PT0M0S"),
       meta: `${formatViews(stats.viewCount)} • ${formatAge(snippet.publishedAt)}`,
+      publishedAt: snippet.publishedAt || "",
     };
   });
   const validEpisodes = episodes.filter((episode) => {
