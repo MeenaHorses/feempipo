@@ -16,8 +16,8 @@ export const YOUTUBE_RSS_REVALIDATE_SECONDS = 172800; // 48h
 /** Feempipo movies playlist — new uploads are rare. */
 export const YOUTUBE_API_MOVIES_REVALIDATE_SECONDS = 1209600; // 14d
 
-/** YawaSkits uploads — often ~weekly. */
-export const YOUTUBE_API_YAWA_REVALIDATE_SECONDS = 604800; // 7d
+/** YawaSkits uploads — often twice weekly. */
+export const YOUTUBE_API_YAWA_REVALIDATE_SECONDS = 302400; // 3.5d
 
 /** Series / playlist catalogue — changes slowly. */
 export const YOUTUBE_API_SERIES_REVALIDATE_SECONDS = 604800; // 7d
