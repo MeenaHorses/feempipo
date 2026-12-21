@@ -49,6 +49,7 @@ export default function DocumentariesPage() {
                 <div className="relative aspect-video w-full overflow-hidden rounded-lg ring-1 ring-brand-border">
                   <Image
                     src={getYouTubeThumb(doc.url)}
+                    unoptimized
                     alt={`${doc.title} documentary thumbnail`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

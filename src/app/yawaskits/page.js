@@ -4,6 +4,7 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import RevealOnScroll from "../components/RevealOnScroll";
 import { extractYouTubeVideoId, getYouTubeThumb, yawaSkits } from "../../data/media";
+import { formatSubscribers, getSubscriberCount } from "../../lib/channelStats";
 import { getYawaEpisodesPage, YAWA_CHANNEL_URL } from "../../lib/youtube";
 import YawaSkitsEpisodesSection from "./YawaSkitsEpisodesSection";
 
@@ -18,6 +19,12 @@ export const metadata = buildPageMetadata({
 export const dynamic = "force-dynamic";
 
 export default async function YawaSkitsPage() {
+  const subscriberCount = await getSubscriberCount({
+    name: "yawaskits",
+    channelId: "UCakrXQVjsmclKHmnCIqlFMg",
+  });
+  // Typed-in fallback, used only if YouTube and the saved last number are both unavailable.
+  const subscribersLabel = subscriberCount ? formatSubscribers(subscriberCount) : "1.42M";
   const apiPage = await getYawaEpisodesPage(null, 8);
   const fallbackDurations = ["12:45", "08:12", "15:00", "10:33", "11:20", "09:55", "07:44", "13:12"];
   const fallbackMeta = [
@@ -90,7 +97,7 @@ export default async function YawaSkitsPage() {
               YouTube, delivering entertaining and relatable skits to millions
               of viewers worldwide. With over{" "}
               <span className="font-bold text-brand-gold">
-                1.42 million subscribers
+                {subscribersLabel} subscribers
               </span>
               , the channel has become a favorite for audiences who enjoy
               authentic African humor.

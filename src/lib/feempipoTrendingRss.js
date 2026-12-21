@@ -6,7 +6,7 @@ const FEEMPIPO_YDR_PLAYLIST_ID = "PLPclIVVBpATU";
 const RSS_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${FEEMPIPO_YDR_PLAYLIST_ID}`;
 
 /** Prefer i.ytimg.com — matches YouTube CDN; order: max → SD (16:9) → HQ. */
-function getYouTubePosterCandidates(videoId) {
+export function getYouTubePosterCandidates(videoId) {
   const id = String(videoId || "").trim();
   if (!id) return [];
   const base = `https://i.ytimg.com/vi/${id}`;

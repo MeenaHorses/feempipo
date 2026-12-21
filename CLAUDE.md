@@ -12,7 +12,7 @@ Marketing/catalogue site for Feempipo (African movies, series, documentaries, co
 - React 19
 - JavaScript (no TypeScript)
 - Tailwind CSS v4
-- Netlify deployment via `@netlify/plugin-nextjs`
+- Vercel deployment
 
 ## 2. Commands
 

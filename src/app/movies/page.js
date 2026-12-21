@@ -10,6 +10,7 @@ import {
   toYouTubeWatchUrl,
 } from "../../data/media";
 import { BRAND_LOGO_PATH } from "../../lib/seo";
+import { formatSubscribers, getSubscriberCount } from "../../lib/channelStats";
 import { FEEMPIPO_CHANNEL_URL, getPlaylistVideosPage } from "../../lib/youtube";
 
 export const metadata = buildPageMetadata({
@@ -23,10 +24,15 @@ export const dynamic = "force-dynamic";
 const FEEMPIPO_MOVIES_PLAYLIST_ID = "PL8TvvF5M4b8NvDATYmZSuHpGlxGOjKGZO";
 
 export default async function MoviesPage() {
+  const subscriberCount = await getSubscriberCount({ name: "feempipo", handle: "@feempipo" });
+  // Typed-in fallback, used only if YouTube and the saved last number are both unavailable.
+  const subscribersLabel = subscriberCount ? formatSubscribers(subscriberCount) : "285K";
+  // Fetch up to 50 (same API cost as 12) and show the newest 12, so a new
+  // upload appears first even if it was added to the end of the playlist.
   const apiPage = await getPlaylistVideosPage(
     FEEMPIPO_MOVIES_PLAYLIST_ID,
     null,
-    12,
+    50,
   );
   const fallbackDurations = [
     "12:11",
@@ -57,7 +63,14 @@ export default async function MoviesPage() {
   }));
   const hasApiMovies =
     Array.isArray(apiPage?.episodes) && apiPage.episodes.length > 0;
-  const displayedMovies = hasApiMovies ? apiPage.episodes : fallbackMovies;
+  const displayedMovies = hasApiMovies
+    ? [...apiPage.episodes]
+        .sort(
+          (a, b) =>
+            (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0),
+        )
+        .slice(0, 12)
+    : fallbackMovies;
 
   return (
     <div className="min-h-screen cinematic-page font-display text-white">
@@ -96,7 +109,7 @@ export default async function MoviesPage() {
               producing captivating, story-driven movies that stand out from
               typical online content. With over{" "}
               <span className="font-bold text-brand-gold">
-                285,000 subscribers
+                {subscribersLabel} subscribers
               </span>
               , the channel has built a loyal audience through powerful
               storytelling, top-tier editing, and cinematic visuals. Each
@@ -148,6 +161,7 @@ export default async function MoviesPage() {
                   <div className="relative mb-4 aspect-video overflow-hidden rounded-xl">
                     <Image
                       src={movie.thumbnail}
+                      unoptimized
                       alt={`${movie.title} movie thumbnail`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

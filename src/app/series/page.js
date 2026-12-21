@@ -136,6 +136,7 @@ export default async function SeriesPage() {
                     <div className="absolute inset-0 overflow-hidden rounded-xl border border-soft-gold/28 bg-charcoal-900 shadow-lg">
                   <Image
                     src={playlist.thumbnail}
+                    unoptimized
                     alt={`${playlist.title} series playlist thumbnail`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

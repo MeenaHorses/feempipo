@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import feemPipoLogo from "../../logos/feempipoLogo_cropped.webp";
+import RevealOnScroll from "./RevealOnScroll";
 
 const companyLinks = [
   { href: "/about-us", label: "About Us" },
@@ -67,7 +68,7 @@ function FooterAccordionSection({ title, links }) {
 export default function SiteFooter() {
   return (
     <footer className="border-t border-brand-border bg-charcoal-900 pt-16 pb-8">
-      <div className="mx-auto max-w-[1500px] pl-6 pr-4 sm:pl-8 md:px-4 lg:px-6">
+      <RevealOnScroll className="mx-auto max-w-[1500px] pl-6 pr-4 sm:pl-8 md:px-4 lg:px-6">
         <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-4">
           <div>
             <div className="mb-4 flex items-center">
@@ -171,7 +172,7 @@ export default function SiteFooter() {
         <div className="border-t border-brand-border pt-6 text-center text-sm text-brand-muted">
           © 2026 Feempipo Multimedia Production. All rights reserved.
         </div>
-      </div>
+      </RevealOnScroll>
     </footer>
   );
 }

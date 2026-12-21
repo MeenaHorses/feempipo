@@ -22,6 +22,9 @@ export const YOUTUBE_API_YAWA_REVALIDATE_SECONDS = 302400; // 3.5d
 /** Series / playlist catalogue — changes slowly. */
 export const YOUTUBE_API_SERIES_REVALIDATE_SECONDS = 604800; // 7d
 
+/** Channel subscriber counts — refreshed about monthly. */
+export const YOUTUBE_API_SUBSCRIBERS_REVALIDATE_SECONDS = 2592000; // 30d
+
 /** Keep in sync with `export const revalidate` in `src/app/page.js`. */
 export const HOME_PAGE_REVALIDATE_SECONDS = YOUTUBE_RSS_REVALIDATE_SECONDS;
 
@@ -31,6 +34,7 @@ export const YOUTUBE_CACHE_TAGS = [
   "youtube-movies",
   "youtube-yawa",
   "youtube-series",
+  "youtube-subscribers",
 ];
 
 export const youtubeRssFetchOptions = {

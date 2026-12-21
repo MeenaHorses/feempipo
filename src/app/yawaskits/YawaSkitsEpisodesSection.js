@@ -92,6 +92,7 @@ export default function YawaSkitsEpisodesSection({
               <div className="relative mb-3 aspect-video overflow-hidden rounded-xl">
                 <Image
                   src={video.thumbnail}
+                  unoptimized
                   alt={`${video.title} episode thumbnail`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

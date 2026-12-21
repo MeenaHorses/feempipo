@@ -84,7 +84,7 @@ export default function HomeHeroSections() {
         </div>
         <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="hero-home-grid flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-10 xl:gap-14">
-            <div className="order-1 w-full text-left lg:w-[44%]">
+            <RevealOnScroll className="order-1 w-full text-left lg:w-[44%]">
               <span className="mb-4 inline-block rounded-full border border-brand-gold/25 bg-brand-gold/10 px-3.5 py-1 text-[11px] font-bold tracking-wider text-brand-gold uppercase lg:text-xs xl:px-4 xl:py-1.5 xl:text-sm">
                 Streaming Quality Stories
               </span>
@@ -115,8 +115,8 @@ export default function HomeHeroSections() {
                   Explore Movies
                 </Link>
               </div>
-            </div>
-            <div className="order-2 w-full lg:w-[56%]">
+            </RevealOnScroll>
+            <RevealOnScroll className="order-2 w-full lg:w-[56%]" delayMs={200}>
               <div
                 ref={videoContainerRef}
                 className="hero-home-video group relative aspect-video w-full overflow-hidden rounded-2xl bg-charcoal-800 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)] ring-1 ring-brand-gold/20"
@@ -163,8 +163,8 @@ export default function HomeHeroSections() {
                   )}
                 </div>
               </div>
-            </div>
-            <div className="order-3 flex w-full flex-col gap-4 lg:hidden">
+            </RevealOnScroll>
+            <RevealOnScroll className="order-3 flex w-full flex-col gap-4 lg:hidden" delayMs={350}>
               <Link
                 href="/series"
                 className="brand-btn-primary w-full justify-center rounded-full px-7 py-3 text-base"
@@ -180,7 +180,7 @@ export default function HomeHeroSections() {
               >
                 Explore Movies
               </Link>
-            </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>

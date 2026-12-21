@@ -39,7 +39,7 @@ export default function AboutUsPage() {
           />
         </div>
         <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-7xl flex-col justify-center px-4 py-10 sm:px-6 md:min-h-[calc(100dvh-5rem)] lg:px-8">
-          <div className="w-full text-left lg:max-w-[45%]">
+          <RevealOnScroll className="w-full text-left lg:max-w-[45%]">
           <p className="mb-3 text-xs font-bold tracking-widest text-brand-gold uppercase sm:text-sm">
             About Us
           </p>
@@ -67,7 +67,7 @@ export default function AboutUsPage() {
               technology and a passion for visual storytelling.
             </p>
           </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
 
